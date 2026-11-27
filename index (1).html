@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EventEase – Plan, Book, Celebrate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#faf5ff;--surface:#fff;--ink:#2a1250;--muted:#6b5a85;--line:#e4d6f5;--purple:#5b1fa8;--deep:#2a0e55;--gold:#f5b82e;--pink:#e8338a;--on-deep:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#170a30;--surface:#241047;--ink:#f6eeff;--muted:#bba8d9;--line:#3d2370}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#170a30;--surface:#241047;--ink:#f6eeff;--muted:#bba8d9;--line:#3d2370}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 "Nunito Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0}
+a{color:inherit}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--deep);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--deep);color:var(--on-deep);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;flex-wrap:wrap}
+.brand{font:800 1.4rem Fraunces,Georgia,serif;text-decoration:none}.brand b{color:var(--gold)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:6px 12px;border-radius:99px;font-weight:600;font-size:.92rem}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.15);outline:none}
+.hero{background:radial-gradient(circle at 80% 20%,#c0267f55,transparent 50%),linear-gradient(160deg,var(--deep),#6a22b8);color:#fff;padding:72px 20px 84px;text-align:center}
+.hero h1{font-size:clamp(2.6rem,9vw,5rem);font-weight:800}.hero h1 b{color:var(--gold)}
+.hero p{max-width:34rem;margin:16px auto 28px;font-size:1.15rem;color:#eadcff}
+.btn{display:inline-block;border:0;cursor:pointer;font:700 1rem "Nunito Sans",sans-serif;padding:12px 26px;border-radius:99px;background:linear-gradient(90deg,var(--purple),var(--pink));color:#fff;text-decoration:none}
+.btn.gold{background:var(--gold);color:var(--deep)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+section{max-width:1040px;margin:0 auto;padding:56px 20px}
+section>h2{font-size:clamp(1.8rem,5vw,2.5rem);margin-bottom:6px}
+.lead{color:var(--muted);margin:0 0 28px;max-width:40rem}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{font-size:1.2rem;margin-bottom:6px}.card p{margin:0 0 14px;color:var(--muted)}
+.ico{font-size:2rem;display:block;margin-bottom:8px}
+.pk{cursor:pointer;display:block}
+.pk input{accent-color:var(--purple)}
+.pk.on{border:2px solid var(--purple)}
+.price{font:800 1.8rem Fraunces,Georgia,serif;display:block}
+.pk ul{margin:8px 0 0;padding-left:18px;color:var(--muted)}
+.addons{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.addons label{background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer}
+.sum{background:var(--deep);color:#fff;border-radius:16px;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.sum strong{font:800 1.8rem Fraunces,Georgia,serif;color:var(--gold)}
+form{display:grid;gap:14px;max-width:460px}
+label.f{display:grid;gap:4px;font-weight:600}
+input[type=text],input[type=email],input[type=password],textarea{font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.msg{min-height:1.4em;font-weight:600}.msg.err{color:#d6336c}.msg.ok{color:#2b9a5a}
+.reg-wrap{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
+footer{background:var(--deep);color:#cdb8f0;text-align:center;padding:24px 20px;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="#home">Event<b>Ease</b></a>
+<nav aria-label="Main">
+<a href="#home">Home</a><a href="#events">Events</a><a href="#details">Event Details</a><a href="#register">Registration</a><a href="#contact">Contact</a>
+</nav>
+</header>
+
+<main>
+<div class="hero" id="home">
+<h1>Event<b>Ease</b></h1>
+<p>Plan your moments. Discover events. Everything you need to find, book and enjoy an event is in one place.</p>
+<a class="btn gold" href="#events">Explore events</a>
+</div>
+
+<section id="events">
+<h2>Upcoming events</h2>
+<p class="lead">Pick an event to see its date, venue, packages and how to register.</p>
+<div class="grid">
+<div class="card"><span class="ico">🎂</span><h3>Birthday Celebration</h3><p>Celebrate your special day with joy.</p><a class="btn" href="#details">View details</a></div>
+<div class="card"><span class="ico">💍</span><h3>Wedding Ceremony</h3><p>Begin your forever together.</p><a class="btn" href="#details">View details</a></div>
+<div class="card"><span class="ico">🎤</span><h3>Corporate Event</h3><p>Connect, collaborate and grow.</p><a class="btn" href="#details">View details</a></div>
+<div class="card"><span class="ico">🪩</span><h3>Party Night</h3><p>Dance, enjoy and make memories.</p><a class="btn" href="#details">View details</a></div>
+<div class="card"><span class="ico">🎓</span><h3>Graduation Ceremony</h3><p>Celebrate your achievements.</p><a class="btn" href="#details">View details</a></div>
+</div>
+</section>
+
+<section id="details">
+<h2>Event details: Birthday Celebration</h2>
+<p class="lead">25 Nov 2026 · EventEase Hall, Coimbatore · 50 guests. Choose a package, add extras and check the total.</p>
+<div class="grid" id="pkgs">
+<label class="card pk on"><input type="radio" name="pkg" value="5000" checked> <b>Basic Package</b><span class="price">₹5,000</span><ul><li>Venue access (4 hrs)</li><li>Basic decoration</li><li>Cake (1 kg)</li></ul></label>
+<label class="card pk"><input type="radio" name="pkg" value="8000"> <b>Premium Package</b><span class="price">₹8,000</span><ul><li>Venue access (5 hrs)</li><li>Premium decoration</li><li>Cake (2 kg)</li></ul></label>
+<label class="card pk"><input type="radio" name="pkg" value="12000"> <b>Deluxe Package</b><span class="price">₹12,000</span><ul><li>Venue access (6 hrs)</li><li>Premium decoration</li><li>Cake (3 kg) + DJ music</li></ul></label>
+</div>
+<div class="addons" id="adds">
+<label><input type="checkbox" value="2000"> Photography ₹2,000</label>
+<label><input type="checkbox" value="2500"> Videography ₹2,500</label>
+<label><input type="checkbox" value="1500"> DJ music ₹1,500</label>
+<label><input type="checkbox" value="1500"> Extra decoration ₹1,500</label>
+</div>
+<div class="sum"><span>Total amount</span><strong id="total">₹5,000</strong><a class="btn gold" href="#register">Register to book</a></div>
+</section>
+
+<section id="register">
+<h2>Registration</h2>
+<p class="lead">Create your account to register for events.</p>
+<div class="reg-wrap">
+<form id="regForm" novalidate>
+<label class="f">Full name<input type="text" id="rn" autocomplete="name"></label>
+<label class="f">Email address<input type="email" id="re" autocomplete="email"></label>
+<label class="f">Password<input type="password" id="rp" autocomplete="new-password"></label>
+<button class="btn" type="submit">Register</button>
+<div class="msg" id="regMsg" role="status"></div>
+</form>
+<div class="card"><h3>Registration help</h3><p>Use your full name and a working email. Passwords need at least 6 characters. Questions? Use the contact form below.</p></div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Get in touch</h2>
+<p class="lead">We are here to help with your event enquiries.</p>
+<form id="cForm" novalidate>
+<label class="f">Your name<input type="text" id="cn"></label>
+<label class="f">Email address<input type="email" id="ce"></label>
+<label class="f">Your question<textarea id="cq" rows="4"></textarea></label>
+<button class="btn" type="submit">Send enquiry</button>
+<div class="msg" id="cMsg" role="status"></div>
+</form>
+</section>
+</main>
+<footer>EventEase · Plan, book, celebrate</footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var fmt=function(n){return "₹"+n.toLocaleString("en-IN")};
+function calc(){
+var t=Number(document.querySelector('input[name="pkg"]:checked').value);
+document.querySelectorAll("#adds input:checked").forEach(function(c){t+=Number(c.value)});
+$("total").textContent=fmt(t);
+document.querySelectorAll(".pk").forEach(function(l){l.classList.toggle("on",l.querySelector("input").checked)});
+}
+document.querySelectorAll("#pkgs input,#adds input").forEach(function(i){i.addEventListener("change",calc)});
+var ok=function(e){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)};
+function show(el,m,good){el.textContent=m;el.className="msg "+(good?"ok":"err")}
+$("regForm").addEventListener("submit",function(e){
+e.preventDefault();var m=$("regMsg");
+if(!$("rn").value.trim())return show(m,"Enter your full name.");
+if(!ok($("re").value.trim()))return show(m,"Enter a valid email address.");
+if($("rp").value.length<6)return show(m,"Use a password of at least 6 characters.");
+show(m,"Thanks, "+$("rn").value.trim()+". Your registration is received.",true);
+e.target.reset();
+});
+$("cForm").addEventListener("submit",function(e){
+e.preventDefault();var m=$("cMsg");
+if(!$("cn").value.trim())return show(m,"Enter your name.");
+if(!ok($("ce").value.trim()))return show(m,"Enter a valid email address.");
+if(!$("cq").value.trim())return show(m,"Write your question.");
+show(m,"Thanks. We will reply to your enquiry soon.",true);
+e.target.reset();
+});
+})();
+</script>
+</body>
+</html>
